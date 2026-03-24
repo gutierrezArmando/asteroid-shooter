@@ -2,6 +2,7 @@ extends CharacterBody2D
 @export var speed:float
 @export var laser_scene: PackedScene
 
+	
 func _physics_process(delta: float):
 	if Input.is_action_just_pressed("shoot"):
 		create_laser()

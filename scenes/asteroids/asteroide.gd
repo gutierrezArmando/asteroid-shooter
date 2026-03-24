@@ -20,6 +20,6 @@ func _process(delta: float) -> void:
 	
 func _on_area_entered(area: Area2D) -> void:
 	var isPlayer = area.is_in_group("player")
-	var isLaser = area.is_in_group("laser")
+	var isLaser = area.is_in_group("laser")	
 	if isPlayer or isLaser :
 		queue_free()
