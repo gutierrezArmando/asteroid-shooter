@@ -5,6 +5,8 @@ extends Area2D
 @export var min_rotation_speed: float
 @export var max_rotation_speed: float
 
+@export var points: int
+
 
 var random_speed
 var random_rotation_speed
@@ -20,6 +22,9 @@ func _process(delta: float) -> void:
 	
 func _on_area_entered(area: Area2D) -> void:
 	var isPlayer = area.is_in_group("player")
-	var isLaser = area.is_in_group("laser")	
+	var isLaser = area.is_in_group("laser")
+	if isLaser:
+		GameManager.addScore(points)
+		
 	if isPlayer or isLaser :
 		queue_free()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://fqe0tuxenpsk"]
+[gd_scene load_steps=13 format=3 uid="uid://fqe0tuxenpsk"]
 
 [ext_resource type="Texture2D" uid="uid://bvxfc3xffg84o" path="res://assets/sprites/background.png" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://bk8d45l3atexe" path="res://scenes/asteroids/big_asteroide.tscn" id="2_sugp2"]
@@ -6,12 +6,17 @@
 [ext_resource type="Script" uid="uid://eprame22ndba" path="res://scenes/main/asteroide_spawder.gd" id="3_l3cfh"]
 [ext_resource type="PackedScene" uid="uid://boqrcrb4qlr4j" path="res://scenes/asteroids/medium_asteroid.tscn" id="5_ow5a4"]
 [ext_resource type="PackedScene" uid="uid://chx0nxmyhc8ut" path="res://scenes/asteroids/small_asteroid.tscn" id="6_hujxm"]
+[ext_resource type="Script" uid="uid://dd0yy87mbjetj" path="res://scenes/main/game_over_trigger.gd" id="7_b1x3f"]
+[ext_resource type="PackedScene" uid="uid://c4sqtq5cif2hs" path="res://scenes/ui/hud/hud.tscn" id="7_hujxm"]
+[ext_resource type="PackedScene" uid="uid://brgyfvv0cu1nl" path="res://scenes/ui/game_over/game_over_ui.tscn" id="8_yyfjg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3cfh"]
 size = Vector2(1170.5, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k2fmo"]
 size = Vector2(23, 680)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8run"]
 
 [node name="Main" type="Node2D"]
 
@@ -58,4 +63,23 @@ asteroids = Array[PackedScene]([ExtResource("2_sugp2"), ExtResource("5_ow5a4"), 
 [node name="Timer" type="Timer" parent="AsteroideSpawder"]
 autostart = true
 
+[node name="GameOverTrigger" type="Area2D" parent="."]
+position = Vector2(-94, 333)
+script = ExtResource("7_b1x3f")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameOverTrigger"]
+position = Vector2(2, 0)
+scale = Vector2(1, 34.08)
+shape = SubResource("RectangleShape2D_a8run")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("7_hujxm")]
+metadata/_edit_lock_ = true
+
+[node name="GameOverUi" parent="CanvasLayer" instance=ExtResource("8_yyfjg")]
+visible = false
+
 [connection signal="timeout" from="AsteroideSpawder/Timer" to="AsteroideSpawder" method="_on_timer_timeout"]
+[connection signal="area_entered" from="GameOverTrigger" to="GameOverTrigger" method="_on_area_entered"]
